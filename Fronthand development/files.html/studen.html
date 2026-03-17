@@ -1,0 +1,59 @@
+const students = {
+    student1: {
+        name: "Alice",
+        marks: { math: 85, science: 90, english: 78 }
+    },
+    student2: {
+        name: "Bob",
+        marks: { math: 75, science: 80, english: 88 }
+    },
+    student3: {
+        name: "Charlie",
+        marks: { math: 95, science: 89, english: 92 }
+    }
+};
+
+// Step 2: Asynchronous function to process a single student
+async function processStudent(student) {
+    return new Promise((resolve) => {
+        // Random delay between 500ms and 1500ms
+        const delay = Math.floor(Math.random() * 1000) + 500;
+
+        setTimeout(() => {
+            // Calculate average using for...of loop
+            let total = 0;
+            let count = 0;
+
+            for (let mark of Object.values(student.marks)) {
+                total += mark;
+                count++;
+            }
+
+            const average = total / count;
+
+            resolve({
+                name: student.name,
+                average: average.toFixed(2)
+            });
+        }, delay);
+    });
+}
+
+// Step 3: Function to process all students sequentially
+async function processAllStudents() {
+    const results = [];
+
+    // Using for...in loop to iterate through students object
+    for (let key in students) {
+        const result = await processStudent(students[key]);
+        results.push(result);
+    }
+
+    // Using for...of loop to display results
+    for (let student of results) {
+        console.log(`Student: ${student.name}, Average Marks: ${ student .average}`);
+    }
+}
+
+// Step 4: Call the function
+processAllStudents();

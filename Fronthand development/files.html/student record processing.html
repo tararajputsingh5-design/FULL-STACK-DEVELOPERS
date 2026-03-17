@@ -1,0 +1,15 @@
+const students = {
+    student1: { name: "Alice", marks: { math: 85,science:90, english: 78}} ,
+    student2:  {name: "Bob" , marks: { math: 75,science:80,english:88}} ,
+    student3: { name: "Charlie", marks:{ math: 95, science:89,english:92}},
+};
+async function process student(student) {
+    return new promise((resolve)) => {
+        const delay = Math.floor(Math.random() * 1000) + 500;
+        setTimeout(()) => {
+            const marks = Object.values(student.marks);
+            const average = marks.reduce((sum, mark) => sum + mark,0) / marks.length;
+            resolve( { name: student.name,average: average.toFixed(2)}) ;
+        } , (delay);
+    }) ;
+}

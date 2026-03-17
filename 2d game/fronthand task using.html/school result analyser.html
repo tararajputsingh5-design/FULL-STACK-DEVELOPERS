@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>School Result Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        .box {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📊 School Result Analysis</h1>
+
+    <div class="box" id="output"></div>
+
+    <script>
+        // Student names and marks arrays
+        const students = ["Rahul", "Priya", "Aman", "Rahul", "Neha"];
+        const marks = [25, 35, 45, 60, 75];
+
+        // indexOf()
+        const firstRahul = students.indexOf("Rahul");
+
+        // lastIndexOf()
+        const lastRahul = students.lastIndexOf("Rahul");
+
+        // includes()
+        const isNehaEnrolled = students.includes("Neha");
+
+        // find() → first student who passed (marks > 40)
+        const firstPassingMarks = marks.find(mark => mark > 40);
+
+        // findIndex() → index of first passing student
+        const firstPassingIndex = marks.findIndex(mark => mark > 40);
+
+        // findLast() → last student scoring above 50
+        const lastAbove50 = marks.find(mark => mark > 50);
+
+        // findLastIndex() → index of last student who passed (marks > 40)
+        const lastPassingIndex = marks.findLastIndex(mark => mark > 40);
+
+        // Display results
+        document.getElementById("output").innerHTML = `
+            <p><strong>Students:</strong> ${students.join(", ")}</p>
+            <p><strong>Marks:</strong> ${marks.join(", ")}</p>
+            <hr>
+            <p>First Rahul is at index → ${firstRahul}</p>
+            <p>Last Rahul is at index → ${lastRahul}</p>
+            <p>Neha is enrolled → ${isNehaEnrolled}</p>
+            <p>First passing marks → ${firstPassingMarks}</p>
+            <p>First passing student index → ${firstPassingIndex}</p>
+            <p>Last student scoring above 50 → ${lastAbove50}</p>
+            <p>Last passing student index → ${lastPassingIndex}</p>
+        `;
+    </script>
+
+</body>
+</html>
+
+
+
+
+

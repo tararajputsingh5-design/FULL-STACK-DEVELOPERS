@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Simple 2D Coin Game</title>
+
+<style>
+
+body{
+text-align:center;
+background:#222;
+color:white;
+font-family:Arial;
+}
+
+canvas{
+background:black;
+border:3px solid white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>2D Coin Game</h1>
+
+<canvas id="gameCanvas" width="600" height="400"></canvas>
+
+<script>
+
+// select canvas
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+// player object
+let player = {
+x:50,
+y:50,
+size:30,
+speed:5
+};
+
+// coin object
+let coin = {
+x:300,
+y:200,
+size:20
+};
+
+let score = 0;
+
+// keyboard movement
+document.addEventListener("keydown", movePlayer);
+
+function movePlayer(e){
+
+if(e.key === "ArrowUp"){
+player.y -= player.speed;
+}
+
+if(e.key === "ArrowDown"){
+player.y += player.speed;
+}
+
+if(e.key === "ArrowLeft"){
+player.x -= player.speed;
+}
+
+if(e.key === "ArrowRight"){
+player.x += player.speed;
+}
+
+}
+
+// draw player
+function drawPlayer(){
+ctx.fillStyle = "blue";
+ctx.fillRect(player.x,player.y,player.size,player.size);
+}
+
+// draw coin
+function drawCoin(){
+ctx.fillStyle = "yellow";
+ctx.fillRect(coin.x,coin.y,coin.size,coin.size);
+}
+
+// collision detection
+function checkCollision(){
+
+if(
+player.x < coin.x + coin.size &&
+player.x + player.size > coin.x &&
+player.y < coin.y + coin.size &&
+player.y + player.size > coin.y
+){
+
+score++;
+
+coin.x = Math.random()*550;
+coin.y = Math.random()*350;
+
+}
+
+}
+
+// draw score
+function drawScore(){
+ctx.fillStyle = "white";
+ctx.font = "20px Arial";
+ctx.fillText("Score: " + score , 10 , 20);
+}
+
+// game loop
+function gameLoop(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+drawPlayer();
+drawCoin();
+checkCollision();
+drawScore();
+
+requestAnimationFrame(gameLoop);
+
+}
+
+// start game
+gameLoop();
+
+</script>
+
+</body>
+
+</html>

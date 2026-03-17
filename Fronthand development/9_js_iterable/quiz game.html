@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flash Quiz Game</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            margin: 0;
+            padding: 0;
+        }
+
+        .quiz-box {
+            background: white;
+            width: 420px;
+            margin: 80px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        #options button {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #f0f0f0;
+            transition: 0.3s;
+        }
+
+        #options button:hover {
+            background: #ddd;
+        }
+
+        .correct {
+            background: green !important;
+            color: white;
+        }
+
+        .wrong {
+            background: red !important;
+            color: white;
+        }
+
+        #startBtn {
+            margin-top: 15px;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #333;
+            color: white;
+            cursor: pointer;
+        }
+
+        #timer {
+            font-weight: bold;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h1>⚡ Flash Quiz Game</h1>
+    <h2 id="question">Press Start to Begin</h2>
+    <div id="options"></div>
+    <p>⏳ Time Left: <span id="timer">10</span> sec</p>
+    <p id="result"></p>
+    <button id="startBtn">Start Quiz</button>
+</div>
+
+<script>
+    // Question Array
+    const questions = [
+        { q: "Capital of India?", options: ["Delhi", "Mumbai", "Chennai", "Kolkata"], answer: "Delhi" },
+        { q: "10 + 5 = ?", options: ["12", "15", "18", "20"], answer: "15" },
+        { q: "JS stands for?", options: ["JavaSource", "JavaScript", "JustStyle", "None"], answer: "JavaScript" },
+        { q: "HTML is used for?", options: ["Styling", "Structure", "Database", "Server"], answer: "Structure" }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let timeLeft = 10;
+    let timerInterval;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const timerEl = document.getElementById("timer");
+    const resultEl = document.getElementById("result");
+    const startBtn = document.getElementById("startBtn");
+
+    // Shuffle Questions (Array Method)
+    function shuffleQuestions() {
+        questions.sort(() => Math.random() - 0.5);
+    }
+
+    // Start Quiz Event
+    startBtn.addEventListener("click", function() {
+        startBtn.style.display = "none";
+        shuffleQuestions();
+        loadQuestion();
+    });
+
+    // Load Question
+    function loadQuestion() {
+        clearInterval(timerInterval);
+        timeLeft = 10;
+        timerEl.textContent = timeLeft;
+
+        if (currentIndex >= questions.length) {
+            showFinalResult();
+            return;
+        }
+
+        const currentQuestion = questions[currentIndex];
+        questionEl.textContent = currentQuestion.q;
+        optionsEl.innerHTML = "";
+
+        // Create option buttons dynamically
+        currentQuestion.options.forEach(function(option) {
+            const btn = document.createElement("button");
+            btn.textContent = option;
+
+            // Event with callback
+            btn.addEventListener("click", function() {
+                checkAnswer(option, btn);
+            });
+
+            optionsEl.appendChild(btn);
+        });
+
+        startTimer();
+    }
+
+    // Timer using setInterval
+    function startTimer() {
+        timerInterval = setInterval(function() {
+            timeLeft--;
+            timerEl.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                resultEl.textContent = "⏰ Time's Up!";
+                setTimeout(nextQuestion, 1000);
+            }
+        }, 1000);
+    }
+
+    // Callback function for answer checking
+    function checkAnswer(selected, button) {
+        clearInterval(timerInterval);
+
+        const correctAnswer = questions[currentIndex].answer;
+
+        if (selected === correctAnswer) {
+            button.classList.add("correct");
+            resultEl.textContent = "✅ Correct!";
+            score++;
+        } else {
+            button.classList.add("wrong");
+            resultEl.textContent = "❌ Wrong!";
+        }
+
+        setTimeout(nextQuestion, 1000);
+    }
+
+    // Next Question
+    function nextQuestion() {
+        currentIndex++;
+        resultEl.textContent = "";
+        loadQuestion();
+    }
+
+    // Final Result
+    function showFinalResult() {
+        questionEl.textContent = "Quiz Completed!";
+        optionsEl.innerHTML = "";
+        resultEl.innerHTML = "🎯 Your Score: " + score + " / " + questions.length;
+
+        // Reset after 5 seconds
+        setTimeout(function() {
+            location.reload();
+        }, 5000);
+    }
+</script>
+
+</body>
+</html>

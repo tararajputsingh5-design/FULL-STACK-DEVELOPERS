@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Data Management System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 200px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            border: none;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .output {
+            margin-top: 20px;
+            width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 0 6px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        hr {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Unique Data Tracker & ID Generator</h2>
+
+<!-- Add User -->
+<input type="email" id="email" placeholder="Enter Email">
+<input type="text" id="name" placeholder="Enter Name">
+<button onclick="addUser()">Add User</button>
+
+<br>
+
+<!-- Update user -->
+<input type="email" id="updateEmail" placeholder="Email to Update">
+<input type="number" id="score" placeholder="Enter Score">
+<button onclick="updateUserData()">Update Score</button>
+
+<br>
+
+<button onclick="displayAllUsers()">Display All Users</button>
+
+<div class="output" id="output"></div>
+
+<script>
+
+    // ===============================
+    // SET → Unique Users
+    // ===============================
+    const userSet = new Set();
+
+    // ===============================
+    // MAP → Structured User Data
+    // ===============================
+    const userMap = new Map();
+
+    // ===============================
+    // GENERATOR → Unique IDs
+    // ===============================
+    function* idGenerator() {
+        let id = 1;
+        while (true) {
+            yield "U" + String(id++).padStart(3, "0");
+        }
+    }
+
+    const generateId = idGenerator();
+
+    // ===============================
+    // ADD USER FUNCTION
+    // ===============================
+    function addUser() {
+
+        const email = document.getElementById("email").value;
+        const name = document.getElementById("name").value;
+
+        if (!email || !name) {
+            alert("Please enter email and name");
+            return;
+        }
+
+        if (userSet.has(email)) {
+            alert("User already exists!");
+            return;
+        }
+
+        const newId = generateId.next().value;
+
+        userSet.add(email);
+
+        userMap.set(email, {
+            id: newId,
+            name: name,
+            score: 0
+        });
+
+        alert("User Added! ID: " + newId);
+
+        document.getElementById("email").value = "";
+        document.getElementById("name").value = "";
+
+        displayAllUsers();
+    }
+
+    // ===============================
+    // UPDATE USER DATA
+    // ===============================
+    function updateUserData() {
+
+        const email = document.getElementById("updateEmail").value;
+        const score = document.getElementById("score").value;
+
+        if (!userSet.has(email)) {
+            alert("User does not exist!");
+            return;
+        }
+
+        let userData = userMap.get(email);
+        userData.score = Number(score);
+
+        userMap.set(email, userData);
+
+        alert("Score Updated!");
+
+        document.getElementById("updateEmail").value = "";
+        document.getElementById("score").value = "";
+
+        displayAllUsers();
+    }
+
+    // ===============================
+    // DISPLAY ALL USERS (Formatted)
+    // ===============================
+    function displayAllUsers() {
+
+        const output = document.getElementById("output");
+        output.innerHTML = "<h3>Current Users</h3>";
+
+        for (let [email, data] of userMap) {
+
+            output.innerHTML += `
+                <strong>ID:</strong> ${data.id} <br>
+                <strong>Name:</strong> ${data.name} <br>
+                <strong>Email:</strong> ${email} <br>
+                <strong>Score:</strong> ${data.score}
+                <hr>
+            `;
+        }
+    }
+
+    // ===============================
+    // INSERT SAMPLE DATA (Auto Run)
+    // ===============================
+    addUser("riya@gmail.com", "Riya");
+    addUser("aman@gmail.com", "Aman");
+    updateUserData("riya@gmail.com", 95);
+
+</script>
+
+</body>
+</html>

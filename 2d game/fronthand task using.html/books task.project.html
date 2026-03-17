@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Task Project</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #43cea2, #185a9d);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+        }
+
+        .container {
+            background: white;
+            width: 900px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 15px auto;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .step {
+            background: #f2f2f2;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📚 Online Bookstore - Book Task Project</h1>
+
+<div class="container">
+    <button onclick="runProject()">Run Book Task Project</button>
+    <div id="output"></div>
+</div>
+
+<script>
+
+function runProject() {
+
+    let output = document.getElementById("output");
+    output.innerHTML = "";
+
+    function display(title, data) {
+        output.innerHTML += 
+        "<div class='step'><b>" + title + "</b><br>" + data + "</div>";
+    }
+
+    // 1️⃣ Initial Array
+    let books = ['Math', 'Science', 'English'];
+    display("1. Initial Books", books);
+
+    // 2️⃣ Add books (push & unshift)
+    books.push("History");
+    display("2. After push('History')", books);
+
+    books.unshift("Physics");
+    display("After unshift('Physics')", books);
+
+    // 3️⃣ Remove books (pop & shift)
+    books.pop();
+    display("3. After pop()", books);
+
+    books.shift();
+    display("After shift()", books);
+
+    // 4️⃣ Delete specific book (splice)
+    let index = books.indexOf("Science");
+    if(index !== -1){
+        books.splice(index, 1);
+    }
+    display("4. After splice() remove 'Science'", books);
+
+    // 5️⃣ Merge arrays (concat)
+    let newArrivals = ["Biology", "Computer"];
+    let mergedBooks = books.concat(newArrivals);
+    display("5. After concat() with new arrivals", mergedBooks);
+
+    // 6️⃣ copyWithin()
+    mergedBooks.copyWithin(1, 0, 2);
+    display("6. After copyWithin(1,0,2)", mergedBooks);
+
+    // 7️⃣ flat()
+    let categories = ["Fiction", ["Horror", "Mystery"], "Non-Fiction"];
+    let flatCategories = categories.flat();
+    display("7. After flat()", flatCategories);
+
+    // 8️⃣ slice()
+    let smallSection = mergedBooks.slice(0, 3);
+    display("8. After slice(0,3)", smallSection);
+
+    // 9️⃣ toString() and join()
+    display("9. toString()", mergedBooks.toString());
+    display("join(' - ')", mergedBooks.join(" - "));
+
+    // 🔟 length
+    display("10. Total Number of Books", mergedBooks.length);
+
+    // 1️⃣1️⃣ Update book using index
+    mergedBooks[0] = "Geography";
+    display("11. After Updating Index 0 to 'Geography'", mergedBooks);
+
+    // 1️⃣2️⃣ forEach()
+    let list = "";
+    mergedBooks.forEach(function(book, position){
+        list += (position + 1) + ". " + book + "<br>";
+    });
+    display("12. forEach() Display with Positions", list);
+}
+
+</script>
+
+</body>
+</html>

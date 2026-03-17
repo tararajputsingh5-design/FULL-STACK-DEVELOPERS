@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Train Reservation System</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.section {
+    margin-top: 20px;
+    padding: 10px;
+    background: #f4f4f4;
+    border-radius: 8px;
+}
+
+.section h3 {
+    margin-bottom: 10px;
+    color: #0077cc;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<h1>🚆 Train Reservation System</h1>
+<div id="output"></div>
+</div>
+
+<script>
+// Initial Data
+let names = ["Riya", "Aman", "Kiran", "Neha"];
+let ages = [22, 65, 17, 45];
+let seats = [12, 13, 14, 15];
+let genders = ["F", "M", "M", "F"];
+
+let output = document.getElementById("output");
+
+// Function to print section
+function printSection(title, content) {
+    output.innerHTML += `
+        <div class="section">
+            <h3>${title}</h3>
+            <p>${content}</p>
+        </div>
+    `;
+}
+
+// 1️⃣ Passenger List
+let passengerList = "";
+names.forEach(function(name, index) {
+    passengerList += `Passenger: ${name} | Age: ${ages[index]} | Seat: ${seats[index]} | Gender: ${genders[index]} <br>`;
+});
+printSection("Passenger List", passengerList);
+
+// 2️⃣ Senior Citizens
+let seniorCitizens = names.filter((name, index) => ages[index] >= 60);
+printSection("Senior Citizens", seniorCitizens.join(", "));
+
+// 3️⃣ Uppercase Names
+let upperNames = names.map(name => name.toUpperCase());
+printSection("Uppercase Names", upperNames.join(", "));
+
+// 4️⃣ Total Age (Reduce)
+let totalAge = ages.reduce((total, age) => total + age, 0);
+printSection("Total Age", totalAge);
+
+// 5️⃣ Check Adults
+let allAdults = ages.every(age => age >= 18);
+printSection("Are All Adults?", allAdults);
+
+// 6️⃣ Check Minor
+let hasMinor = ages.some(age => age < 18);
+printSection("Is There Any Minor?", hasMinor);
+
+// 7️⃣ Convert Seat String
+let seatString = "12,13,14,15";
+let seatArray = Array.from(seatString.split(","), Number);
+printSection("Seat String to Array", seatArray.join(", "));
+
+// 8️⃣ Add Extra Passengers
+let updatedNames = [...names, "Rahul", "Sita"];
+printSection("Updated Passenger List", updatedNames.join(", "));
+
+// 9️⃣ Rest Operator
+let [firstPassenger, ...remainingPassengers] = updatedNames;
+printSection("First Passenger", firstPassenger);
+printSection("Remaining Passengers", remainingPassengers.join(", "));
+
+</script>
+
+</body>
+</html>

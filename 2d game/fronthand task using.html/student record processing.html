@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Async Student Processing</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+text-align:center;
+padding:20px;
+}
+
+.container{
+background:white;
+width:500px;
+margin:auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+button{
+padding:10px 15px;
+cursor:pointer;
+}
+
+#output{
+margin-top:20px;
+text-align:left;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>School Management System</h2>
+
+<button onclick="processAllStudents()">Process Student Records</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+// Student object
+const students = {
+
+student1: {
+name: "Alice",
+marks: { math: 85, science: 90, english: 78 }
+},
+
+student2: {
+name: "Bob",
+marks: { math: 75, science: 80, english: 88 }
+},
+
+student3: {
+name: "Charlie",
+marks: { math: 95, science: 89, english: 92 }
+},
+
+student4: {
+name: "David"
+}
+
+};
+
+
+// async function to process each student
+async function processStudent(student){
+
+return new Promise((resolve,reject)=>{
+
+let delay=Math.floor(Math.random()*2000)+1000;
+
+setTimeout(()=>{
+
+try{
+
+if(!student.marks){
+throw new Error("Marks data missing");
+}
+
+let total=0;
+let count=0;
+
+for(let subject in student.marks){
+
+total+=student.marks[subject];
+count++;
+
+}
+
+let average=(total/count).toFixed(2);
+
+resolve({
+name:student.name,
+average:average
+});
+
+}catch(error){
+
+reject(error);
+
+}
+
+},delay);
+
+});
+
+}
+
+
+// function to process all students
+async function processAllStudents(){
+
+let output=document.getElementById("output");
+
+output.innerHTML="";
+
+let results=[];
+
+for(let key in students){
+
+let student=students[key];
+
+output.innerHTML+=`Processing student: ${student.name}...<br>`;
+
+try{
+
+let result=await processStudent(student);
+
+results.push(result);
+
+}catch(error){
+
+output.innerHTML+=`Error processing ${student.name}: ${error.message}<br>`;
+
+}
+
+}
+
+
+// display results using for...of
+output.innerHTML+="<br><b>Final Results:</b><br>";
+
+for(let r of results){
+
+let status=r.average>=80?"Pass":"Fail";
+
+output.innerHTML+=`${r.name} has an average of ${r.average} → ${status}<br>`;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

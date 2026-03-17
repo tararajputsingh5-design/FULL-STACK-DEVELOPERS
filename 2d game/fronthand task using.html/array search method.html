@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>School Result Analyzer</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+text-align:center;
+padding:20px;
+}
+
+.container{
+background:white;
+padding:20px;
+width:500px;
+margin:auto;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+input{
+padding:8px;
+margin:5px;
+}
+
+button{
+padding:8px 15px;
+margin:10px;
+cursor:pointer;
+}
+
+.result{
+margin-top:20px;
+text-align:left;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>School Result Management System</h2>
+
+<h3>Insert Student Data</h3>
+
+<input type="text" id="name" placeholder="Student Name">
+<input type="number" id="marks" placeholder="Marks">
+<br>
+
+<button onclick="addStudent()">Add Student</button>
+<button onclick="analyzeResults()">Analyze Result</button>
+
+<h3>Student List</h3>
+<div id="studentList"></div>
+
+<div class="result" id="output"></div>
+
+</div>
+
+<script>
+
+let students=[];
+let marks=[];
+
+function addStudent(){
+
+let name=document.getElementById("name").value;
+let mark=parseInt(document.getElementById("marks").value);
+
+if(name && !isNaN(mark)){
+
+students.push(name);
+marks.push(mark);
+
+displayStudents();
+
+document.getElementById("name").value="";
+document.getElementById("marks").value="";
+
+}
+
+}
+
+function displayStudents(){
+
+let list="";
+
+for(let i=0;i<students.length;i++){
+
+list+=`${students[i]} → ${marks[i]} marks <br>`;
+
+}
+
+document.getElementById("studentList").innerHTML=list;
+
+}
+
+function analyzeResults(){
+
+let result="";
+
+let firstRahul=students.indexOf("Rahul");
+result+=`First Rahul index → ${firstRahul}<br>`;
+
+let lastRahul=students.lastIndexOf("Rahul");
+result+=`Last Rahul index → ${lastRahul}<br>`;
+
+let nehaExists=students.includes("Neha");
+result+=`Neha enrolled → ${nehaExists}<br>`;
+
+let firstPass=marks.find(m=>m>40);
+result+=`First passing marks → ${firstPass}<br>`;
+
+let firstPassIndex=marks.findIndex(m=>m>40);
+result+=`First passing student index → ${firstPassIndex}<br>`;
+
+let lastAbove50=marks.findLast(m=>m>50);
+result+=`Last student scoring above 50 → ${lastAbove50}<br>`;
+
+let lastPassIndex=marks.findLastIndex(m=>m>40);
+result+=`Last passing student index → ${lastPassIndex}<br>`;
+
+document.getElementById("output").innerHTML=result;
+
+}
+
+</script>
+
+</body>
+</html>

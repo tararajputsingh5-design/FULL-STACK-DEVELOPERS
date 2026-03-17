@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Async Student Record Processing</title>
+</head>
+<body>
+
+    <h2>Student Average Calculator (Async/Await)</h2>
+    <div id="output"></div>
+
+    <script>
+
+        // STEP 1: Create the students object
+        // This object stores multiple student records
+        const students = {
+            student1: {
+                name: "Alice",
+                marks: {
+                    math: 85,
+                    science: 90,
+                    english: 78
+                }
+            },
+            student2: {
+                name: "Bob",
+                marks: {
+                    math: 75,
+                    science: 80,
+                    english: 88
+                }
+            },
+            student3: {
+                name: "Charlie",
+                marks: {
+                    math: 95,
+                    science: 89,
+                    english: 92
+                }
+            }
+        };
+
+
+        // STEP 2: Create an asynchronous function to process one student
+        async function processStudent(student) {
+
+            // Simulate delay (like database reading)
+            return new Promise((resolve) => {
+
+                setTimeout(() => {
+
+                    let total = 0;
+                    let count = 0;
+
+                    // STEP 3: Use for...of to loop through marks
+                    for (let subject in student.marks) {
+                        total += student.marks[subject];
+                        count++;
+                    }
+
+                    // STEP 4: Calculate average
+                    let average = total / count;
+
+                    // Resolve the promise with student name and average
+                    resolve({
+                        name: student.name,
+                        average: average
+                    });
+
+                }, Math.random() * 2000); // random delay
+            });
+        }
+
+
+        // STEP 5: Create async function to process all students
+        async function processAllStudents() {
+
+            let outputDiv = document.getElementById("output");
+
+            // STEP 6: Use for...in loop to iterate students object
+            for (let key in students) {
+
+                // Wait for each student to finish processing
+                let result = await processStudent(students[key]);
+
+                // Display result
+                outputDiv.innerHTML +=
+                    `<p>${result.name} - Average Marks: ${result.average.toFixed(2)}</p>`;
+            }
+        }
+
+
+        // STEP 7: Call the function
+        processAllStudents();
+
+    </script>
+
+</body>
+</html>

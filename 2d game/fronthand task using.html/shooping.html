@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shopping Cart Application</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:20px;
+background:#f4f4f4;
+}
+
+h1{
+text-align:center;
+}
+
+#search{
+width:100%;
+padding:10px;
+margin-bottom:20px;
+font-size:16px;
+}
+
+.products{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+padding:15px;
+width:200px;
+border-radius:8px;
+box-shadow:0px 0px 8px gray;
+}
+
+.expensive{
+border:2px solid red;
+}
+
+button{
+padding:5px 10px;
+margin-top:10px;
+cursor:pointer;
+}
+
+.cart{
+margin-top:30px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
+}
+
+.total{
+margin-top:15px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Shopping Cart</h1>
+
+<input type="text" id="search" placeholder="Search products..." oninput="searchProducts()">
+
+<div class="products" id="productList"></div>
+
+<div class="cart">
+
+<h2>Cart</h2>
+
+<div id="cartItems"></div>
+
+<div class="total">
+Total Items: <span id="totalItems">0</span><br>
+Total Price: ₹<span id="totalPrice">0</span>
+</div>
+
+</div>
+
+<script>
+
+const products=[
+{id:1,name:"Mobile",price:1200},
+{id:2,name:"Laptop",price:45000},
+{id:3,name:"Headphones",price:800},
+{id:4,name:"Keyboard",price:1500},
+{id:5,name:"Mouse",price:600}
+];
+
+let cart={};
+
+function renderProducts(list=products){
+
+const container=document.getElementById("productList");
+
+container.innerHTML=list.map(p=>`
+<div class="card ${p.price>1000?"expensive":""}">
+<h3>${p.name}</h3>
+<p>Price: ₹${p.price}</p>
+<button onclick="addToCart(${p.id})">Add to Cart</button>
+</div>
+`).join("");
+
+}
+
+function addToCart(id){
+
+if(cart[id]){
+cart[id].qty++;
+}else{
+
+const product=products.find(p=>p.id===id);
+
+cart[id]={...product,qty:1};
+
+}
+
+renderCart();
+
+}
+
+function removeFromCart(id){
+
+delete cart[id];
+
+renderCart();
+
+}
+
+function updateQuantity(id,change){
+
+cart[id].qty+=change;
+
+if(cart[id].qty<=0){
+removeFromCart(id);
+}else{
+renderCart();
+}
+
+}
+
+function calculateTotal(){
+
+let totalItems=0;
+let totalPrice=0;
+
+for(let id in cart){
+
+let item=cart[id];
+
+totalItems+=item.qty;
+
+totalPrice+=item.price*item.qty;
+
+}
+
+document.getElementById("totalItems").innerText=totalItems;
+document.getElementById("totalPrice").innerText=totalPrice;
+
+}
+
+function renderCart(){
+
+const cartContainer=document.getElementById("cartItems");
+
+cartContainer.innerHTML=Object.values(cart).map(item=>`
+
+<div class="cart-item">
+
+<span>
+${item.name} (₹${item.price})
+</span>
+
+<div>
+
+<button onclick="updateQuantity(${item.id},-1)">-</button>
+
+${item.qty}
+
+<button onclick="updateQuantity(${item.id},1)">+</button>
+
+<button onclick="removeFromCart(${item.id})">Remove</button>
+
+</div>
+
+<span>
+
+₹${item.price*item.qty}
+
+</span>
+
+</div>
+
+`).join("");
+
+calculateTotal();
+
+}
+
+function searchProducts(){
+
+const text=document.getElementById("search").value.toLowerCase();
+
+const filtered=products.filter(p=>p.name.toLowerCase().includes(text));
+
+renderProducts(filtered);
+
+}
+
+renderProducts();
+
+</script>
+
+</body>
+</html>

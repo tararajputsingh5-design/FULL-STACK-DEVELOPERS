@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Account Statement</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f8f8;
+            padding: 20px;
+        }
+
+        .statement-box {
+            max-width: 800px;
+            margin: auto;
+            background: rgb(255, 255, 255);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1DAA61;
+        }
+
+        .details {
+            margin-bottom: 20px;
+        }
+
+        .details p {
+            margin: 5px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        table th {
+            background-color: #1DAA61;
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<div class="statement-box">
+    <h1>Account Statement</h1>
+
+    <div class="details">
+        <p><strong>Name:</strong> Riya Rana</p>
+        <p><strong>Account No:</strong> 1234567890</p>
+        <p><strong>Statement Period:</strong> Jan 2025 – Feb 2026</p>
+    </div>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Debit (₹)</th>
+            <th>Credit (₹)</th>
+            <th>Balance (₹)</th>
+        </tr>
+
+        <tr>
+            <td>01-01-2025</td>
+            <td>Opening Balance</td>
+            <td>—</td>
+            <td>—</td>
+            <td>10,000</td>
+        </tr>
+
+        <tr>
+            <td>10-01-2025</td>
+            <td>Online Transfer</td>
+            <td>2,000</td>
+            <td>—</td>
+            <td>8,000</td>
+        </tr>
+
+        <tr>
+            <td>20-01-2025</td>
+            <td>Salary Credit</td>
+            <td>—</td>
+            <td>5,000</td>
+            <td>13,000</td>
+        </tr>
+    </table>
+
+    <div class="footer">
+        This is a system generated statement.
+    </div>
+</div>
+
+</body>
+</html>
+
+

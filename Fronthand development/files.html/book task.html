@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Bookstore System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 500px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        input {
+            padding: 8px;
+            width: 70%;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            border: none;
+            background: #6c63ff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4834d4;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f1f1f1;
+            margin: 5px;
+            padding: 8px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📚 Online Bookstore</h1>
+
+<div class="container">
+    <input type="text" id="bookInput" placeholder="Enter Book Name">
+    <br>
+
+    <button onclick="addBook()">Add Book</button>
+    <button onclick="removeLast()">Remove Last</button>
+    <button onclick="modifyBook()">Modify Book</button>
+    <button onclick="searchBook()">Search Book</button>
+    <button onclick="mergeBooks()">Merge Books</button>
+    <button onclick="sortBooks()">Sort</button>
+    <button onclick="reverseBooks()">Reverse</button>
+
+    <h3>Book List</h3>
+    <ul id="bookList"></ul>
+
+    <p id="result"></p>
+</div>
+
+<script>
+
+    // Initial Book Array
+    let books = ["Math", "Science", "English", "History"];
+
+    // Display Books
+    function displayBooks() {
+        let list = document.getElementById("bookList");
+        list.innerHTML = "";
+
+        books.forEach(function(book, index) {
+            let li = document.createElement("li");
+            li.textContent = (index + 1) + ". " + book;
+            list.appendChild(li);
+        });
+    }
+
+    // Add Book (push)
+    function addBook() {
+        let newBook = document.getElementById("bookInput").value;
+
+        if (newBook !== "") {
+            books.push(newBook);
+            displayBooks();
+        }
+    }
+
+    // Remove Last Book (pop)
+    function removeLast() {
+        books.pop();
+        displayBooks();
+    }
+
+    // Modify Book (splice)
+    function modifyBook() {
+        let oldBook = prompt("Enter book name to replace:");
+        

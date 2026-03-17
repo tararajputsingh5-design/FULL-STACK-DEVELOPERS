@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- converts multilevel array into a single level -->
+    <h2>flat example</h2>
+    <p id="demo"></p>
+    <script>
+        // const boxes=[[1,2],[3,4],[5,6]];
+        // console.log(boxes)
+        // const flatboxes=boxes.flat();
+        // console.log(flatboxes)
+
+        // document.getElementById("demo").innerHTML=flatboxes;
+
+        // ----------------------------------------------------------// flatMap() map+flatten
+        // maps values,then flatten them. each student marks double marks
+
+        const nums=[1,2,3];
+        const result=nums.flatMap(x=>[x,x*10]);
+        [[1,10],[2,20],[3,20]]
+        document.getElementById("demo").innerHTML=result;
+
+        
+    </script>
+</body>
+</html>
+<h2>Splice Example</h2>
+<P id="demo"></P></P>
+<script>
+    const fruits=["Apple","banana","Mango","Kiwi"];
+    fruits.splice(1,0,"Orange"); //Add Orange at index 1
+    document.getElementsByID("demo").innerHTML ="After Adding" +fruits;
+    document.write(fruits)
+    fruits.splice(1,4); //Remove four items starting from index 1
+    document.getElementsByID("demo").innerHTML+="<br> After removing: "+fruits;
+</script>
+</body>
+</html>
+<h2>tospliced Example</h2>
+<P id=""demo"></P>
+<script>
+    const months=["jan,feb,march"]
+</script>
+
+</p></P>
+

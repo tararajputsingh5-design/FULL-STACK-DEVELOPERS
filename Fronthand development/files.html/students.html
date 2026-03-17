@@ -1,0 +1,99 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Result Analysis</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #4e73df, #1cc88a);
+        color: #333;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .container {
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        max-width: 700px;
+        margin: auto;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        background-color: #4e73df;
+        color: white;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-bottom: 20px;
+    }
+
+    button:hover {
+        background-color: #2e59d9;
+    }
+
+    .output {
+        text-align: left;
+        background: #f8f9fc;
+        padding: 15px;
+        border-radius: 5px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .output p {
+        margin: 8px 0;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Student Result Analysis</h1>
+    <button onclick="analyzeResults()">Analyze Results</button>
+
+    <div class="output" id="result"></div>
+</div>
+
+<script>
+function analyzeResults() {
+
+    let students = ["Rahul", "Priya", "Aman", "Rahul", "Neha"];
+    let marks = [25, 35, 45, 60, 75];
+
+    // indexOf()
+    let firstRahul = students.indexOf("Rahul");
+
+    // lastIndexOf()
+    let lastRahul = students.lastIndexOf("Rahul");
+
+    // includes()
+    let isNehaEnrolled = students.includes("Neha");
+
+    // find()
+    let firstPassMark = marks.find(mark => mark > 40);
+
+    // findIndex()
+    let firstPassIndex = marks.findIndex(mark => mark > 40);
+
+    // findLast()
+    let lastAbove50 = marks.findLast(mark => mark > 50);
+
+    // findLastIndex()
+    let lastPassIndex = marks.findLastIndex(mark => mark > 40);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Generator with multiple Functions Examples</title>
+</head>
+<body>
+<h2> fruit preparation process using generator</h2>
+<button onclick="nextstep()"> Next Step </button>
+<p id="output"> Click "Next Step" to start preparing your fruit salad</p>
+<script>
+    // Step 1: define normal functions for different tasks
+    function washfruits()_{
+        return"Washing fruit...";
+    }
+    function cutFruits() {
+        return "cutting fruits into pices...";
+    }
+    function serveFruits() {
+        return " Serving the fruit salad...";
+    }
+    // step 2: create a generator function that uses these functions
+    function* fruitProcess() {
+        yield washFruits(); // first task
+        yield cutfruits(); // second task
+        yield servefruits();// third task
+        return " all steps done! Enjoy your fruit salad ";
+    }
+     
+     // step 3: create generator object 
+     const fruitgenerator = fruitprocess();
+     // step 4: function show next step
+     function nextstep() {
+        const result=fruitGenerator.next(); // move to next yield
+        document.getElementById("output").innerHTML = result.value;
+        console.log(result);
+     }
+</script>
+</body>
+</html>

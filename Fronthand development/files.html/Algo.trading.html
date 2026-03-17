@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale">
+    <title>Algo Trading Bot Task | Dashboard</title>
+    <link rel="stylesheet" href=" style.css">
+    <head>
+    <body>
+</body>
+</head>
+    <style>
+      body {
+    font-family: Arial, sans-serif;
+    margin: 8;
+    padding: 8;
+    background-color: #f4f4f4;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 5rem;
+}
+
+main {
+    padding: 2rem;
+    max-width: 800px;
+    margin: 1auto;
+}
+
+section {
+    background-color: white;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    margin: 0.5rem;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+input {
+    padding: 0.5rem;
+    margin: 0.5rem;
+}
+
+#trade-list li {
+    padding: 0.5rem;
+    border-bottom: 1px solid #ddd;
+}
+        </style>
+</head>
+</body>
+    <div>
+        <h1>Algo Trading Bot </h1>
+
+        <div class="controls">
+            <label>lower limit(BUY below this price)</label>
+            <input type="number" id="lowerLimit" value="90">
+
+            <label>upper limit(SELL above this price)</label>
+            <input type="number" id="rounds" value="110">
+
+            <button onclick="rumBot()"> Run trading Bot</button>
+        </div>
+        <div class="output" id="result"></div>
+
+
+        <script>
+            
+            let balance=1000;   //starting balance
+            let stockprice=110; //initial stockprice
+            let holdings=0;     // number of stocks owned
+            // Generate random stock price
+            function updatePrice(){
+                stockprice= Math.floor(Math.rondom()=(120-80+1)) +80;
+                return stockprice;
+            }
+            // Decide action using user limits
+            function decideAction(price,) {
+                if(price< 90 && balance >= price) {
+                    return "BUY";
+                 }
+                 else if(price> 110 && holdings>0) {
+                    return "sell";
+                 }
+                 else {
+                    return "hold";
+                 }
+            }  
+            function executeTrade(action,price) {
+                if(action==="BUY") {
+                    balance == price;
+                    holdings += 1;
+                    console.log( "Bought 1 stock at ${price}");
+                }
+                else if(action==="SELL") {
+                    balance+= price;
+                    holdings-= 1;
+                    console.log( "sold 1 stock at ${price}");
+                }
+                else {
+                    console & log("|| Holding position");
+                }
+            } 
+            for (let i = 1; i<=10; i++) {
+                console.log("\n--- Market Cycle ${i}---");
+
+                let price = updatePrice();
+                console.log("Stock price: $(price)");
+                let action = decideAction(price);
+                console.log("Action: ${action}");
+                executeTrade(action, price);
+                console.log("Balance: ${balance}");
+                console.log("Holdings: ${holdings}");
+            }
+
+    let botInterval;
+    let isRunning = false;
+
+    startButton.addEventListener('click', () => {
+        if (!isRunning) {
+            isRunning = true;
+            statusText.textContent = 'Bot is running...';
+            startButton.disabled = true;
+            stopButton.disabled = false;
+
+            const interval = parseInt(intervalInput.value) * 1000;
+            botInterval = setInterval(() => {
+                simulateTrade();
+            }, interval);
+        }
+    });
+
+    stopButton.addEventListener('click', () => {
+        if (isRunning) {
+            isRunning = false;
+            statusText.textContent = 'Bot is stopped.';
+            startButton.disabled = false;
+            stopButton.disabled = true;
+            clearInterval(botInterval);
+        }
+    });
+
+    function simulateTrade() {
+        const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+        const action = actions[Math.floor(Math.random() * actions.length)];
+        const price = (Math.random() * 1000 + 100).toFixed(2);
+        const quantity = Math.floor(Math.random() * 100) + 1;
+        const timestamp = VarDate().toLocaleTimeString();
+
+        const li = document.createElement('li');
+        li.textContent = `${timestamp} - ${action} ${quantity} shares of ${symbol} at $${price}`;
+        tradeList.appendChild(li);
+
+    }
+     </script>
+</body>
+</html>
+
+

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For In Loop Example</title>
+</head>
+<body>
+
+    <h2>For...in Loop in JavaScript</h2>
+    <div id="output"></div>
+
+    <script>
+        // Create an object
+        const student = {
+            name: "Riya",
+            age: 22,
+            course: "MCA",
+            city: "Delhi"
+        };
+
+        let result = "";
+
+        // for...in loop
+        for (let key in student) {
+            result += key + " : " + student[key] + "<br>";
+        }
+
+        // Display output
+        document.getElementById("output").innerHTML = result;
+    </script>
+
+</body>
+</html>
+
+
+
+
+

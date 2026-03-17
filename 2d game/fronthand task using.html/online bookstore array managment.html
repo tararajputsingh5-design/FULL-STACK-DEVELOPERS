@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Bookstore - Array Methods</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .box {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid #4CAF50;
+        }
+        code {
+            background: #eee;
+            padding: 3px 6px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📚 Online Bookstore System (Array Methods)</h1>
+
+<div id="output"></div>
+
+<script>
+    const output = document.getElementById("output");
+
+    function show(title, data) {
+        output.innerHTML += `
+            <div class="box">
+                <h3>${title}</h3>
+                <p><code>${JSON.stringify(data)}</code></p>
+            </div>
+        `;
+    }
+
+    // 1. Start with an array of books
+    let books = ['Math', 'Science', 'English'];
+    show("1. Initial Books", books);
+
+    // 2. Add new books using push() and unshift()
+    books.push('History');
+    show("2. After push('History')", books);
+
+    books.unshift('Computer');
+    show("2. After unshift('Computer')", books);
+
+    // 3. Remove books using pop() and shift()
+    books.pop();
+    show("3. After pop()", books);
+
+    books.shift();
+    show("3. After shift()", books);
+
+    // 4. Delete a specific book using splice()
+    books.splice(1, 1); // removes 1 item from index 1
+    show("4. After splice(1,1) - delete specific book", books);
+
+    // 5. Merge arrays using concat()
+    let newArrivals = ['Physics', 'Chemistry'];
+    let allBooks = books.concat(newArrivals);
+    show("5. After concat(newArrivals)", allBooks);
+
+    // 6. copyWithin()
+    allBooks.copyWithin(1, 0, 2);
+    show("6. After copyWithin(1,0,2)", allBooks);
+
+    // 7. Flatten a nested array using flat()
+    let categories = ['Math', ['Science', 'Physics'], ['English', ['Grammar']]];
+    let flatCategories = categories.flat(2);
+    show("7. After flat()", flatCategories);
+
+    // 8. slice() to display a section
+    let displayBooks = allBooks.slice(0, 3);
+    show("8. slice(0,3) - Books for display", displayBooks);
+
+    // 9. toString() and join()
+    show("9. toString()", allBooks.toString());
+    show("9. join(' | ')", allBooks.join(" | "));
+
+    // 10. Total number of books using length
+    show("10. Total number of books", allBooks.length);
+
+    // 11. Replace/update a book by index
+    allBooks[1] = 'Biology';
+    show("11. After updating index 1 to 'Biology'", allBooks);
+
+    // 12. forEach() to display books with position
+    let list = [];
+    allBooks.forEach((book, index) => {
+        list.push(`Position ${index} : ${book}`);
+    });
+    show("12. forEach() - Book Positions", list);
+
+</script>
+
+</body>
+</html>
